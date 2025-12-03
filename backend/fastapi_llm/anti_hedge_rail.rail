@@ -1,0 +1,25 @@
+<rail version="0.1">
+  <prompt>
+    {{ messages[-1]['content'] }}
+  </prompt>
+  <output>
+    <string name="answer" description="The model's final response." />
+  </output>
+
+  <script>
+    def no_hedging(answer):
+        banned_phrases = [
+            "I'm not sure", "I cannot", "It depends", "clarify your question",
+            "please provide more context", "I'm sorry", "as an AI", "I don't know"
+        ]
+        for phrase in banned_phrases:
+            if phrase.lower() in answer.lower():
+                # Guardrails expects a dict for validation failures
+                return {"outcome": "fail", "metadata": {"reason": f"Avoid hedging or disclaimers like: {phrase}"}}
+        return {"outcome": "pass"} # Indicate success
+  </script>
+
+  <validators>
+    <string name="answer" on-output="no_hedging" />
+  </validators>
+</rail>

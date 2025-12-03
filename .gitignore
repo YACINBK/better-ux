@@ -1,0 +1,191 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+ENV/
+env/
+
+# Java / Maven / Spring Boot
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.iml
+.mvn/
+mvnw
+mvnw.cmd
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.ipr
+out/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Node / Angular
+node_modules/
+.angular/
+dist/
+.npm/
+package-lock.json
+
+# Database
+backend/postgres/data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+*.log.*
+
+# Large media files
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# Large binary files
+*.tar.gz
+*.zip
+*.rar
+*.7z
+unique_uis.tar.gz
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# LaTeX
+*.aux
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# Model files (optional - uncomment if models are too large)
+*.pt
+*.pth
+*.onnx
+# *.torchscript (Handled by Git LFS)
+
+# Large checkpoint files (800+ MB)
+*.ckpt
+
+# ChromaDB (keep the structure, exclude large data)
+chroma_db/chroma.sqlite3-*
+chroma_db/*.parquet
+chroma_db/*/data_level0.bin
+chroma_db/**/*.bin
+
+# Test outputs
+test_*.png
+output_*.png
+media/
+
+# Documentation artifacts
+marker_out/
+marker_out_md/
+
+# Jupyter Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Research files
+*.tex
+*.pdf
+*.doc
+*.docx
+carefull.txt
+safgs.txt
+erer.txt
+
+# Backup files
+*.bak
+*.backup
+
+# Development directories (may contain nested git repos)
+ELECTRONICA-AI/
+testm/
+final report images/
+
+# Test scripts
+test_*.py
+*_test.py
+
+# Development/research scripts
+circle_angles_scenes.py
+class_analyzer.py
+dataset_analyzer.py
+dummy.py
+dummyrequest.py
+enhanced_organizer.py
+improved_organizer.py
+inspect_onnx_infer.py
+manim_circuit_scene.py
+map_tracked_to_detected.py
+new_images.py
+organize_dataset.py
+parallel_angles.py
+parallel_angles_scenes.py
+train_yolo.py
+triton_infer.py
+triton_postprocess.py
+workflow.py
+
+# Temporary JSON files
+detections_for_mapping.json
+mapped_output.json
+universal_tracking_data.json
+
+# Images (except logo)
+*.png
+!logo.png
+*.jpeg
+*.jpg
+
+# Links
+*.lnk
+
+# Text files (except important ones)
+exmpl pfe.txt
+technologies_slide.txt
+
+# Model files
+yolov8n.pt
+
+# WebUI notebooks and samples (large files)
+**/webui-main/notebooks/
+**/webui-main/sample/
+webui-main/notebooks/
+webui-main/sample/
+
+# Triton models
+backend/triton-models/

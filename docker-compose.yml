@@ -1,0 +1,58 @@
+version: '3.9'
+services:
+  postgres:
+    image: postgres:15
+    container_name: postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./backend/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./backend/postgres/data:/var/lib/postgresql/data
+
+  springboot-gateway:
+    build: ./backend/springboot/ux_beta
+    ports:
+      - "8080:8080"
+    depends_on:
+      - fastapi-llm
+      - fastapi-vision
+      - postgres
+
+  fastapi-llm:
+    build: ./backend/fastapi_llm
+    ports:
+      - "${LLM_API_PORT:-5000}:8000"
+    environment:
+      - LLM_PROVIDER=${LLM_PROVIDER:-openai}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - MISTRAL_API_KEY=${MISTRAL_API_KEY}
+      - DEEPSEEK_API_KEY=${DEEPSEEK_API_KEY}
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - OLLAMA_ENDPOINT=${OLLAMA_ENDPOINT:-http://ollama:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.1:8b}
+      - PIP_TIMEOUT=300
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  fastapi-vision:
+    build: ./backend/fastapi_vision
+    ports:
+      - "${VISION_API_PORT:-5001}:8000"
+    environment:
+      - VISION_MODEL_PATH=${VISION_MODEL_PATH:-/app/models}
+      - PIP_TIMEOUT=300
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:4200"
